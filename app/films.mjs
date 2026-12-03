@@ -63,7 +63,7 @@ export const libraryFilms = [
     title: ['A change of plans'],
     category: ['Pilates Journey Studio'],
     description: 'An unexpected meeting clashes with Pilates. Two coworkers bring the studio’s six-hour cancellation policy to life.',
-    duration: '01:22',
+    duration: '01:19',
     scene: 'pilates-journey-office.webp'
   },
   ...films
