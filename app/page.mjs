@@ -113,7 +113,7 @@ ${films.slice(0, 2).map(renderFilm).join("\n")}
       <div class="film-grid">
 ${films.slice(2).map((film, i) => renderFilm(film, i + 2)).join("\n")}
       </div>
-      <a class="explore-studio" href="./films.html"><span aria-hidden="true">↗</span><span class="eyebrow">Browse all films</span></a>
+      <a class="explore-studio" href="./films.html"><span aria-hidden="true">↗</span><span class="eyebrow">Check our other clips</span></a>
     </section>
 
     <section class="studio" id="studio" aria-labelledby="studio-title">
