@@ -54,3 +54,17 @@ export const films = [
     duration: "01:09"
   }
 ];
+
+// The homepage uses the four curated films above. The library lists every release.
+export const libraryFilms = [
+  {
+    id: 'journey',
+    slug: 'pilates-journey-six-hours',
+    title: ['A change of plans'],
+    category: ['Pilates Journey Studio'],
+    description: 'An unexpected meeting clashes with Pilates. Two coworkers bring the studio’s six-hour cancellation policy to life.',
+    duration: '01:22',
+    scene: 'pilates-journey-office.webp'
+  },
+  ...films
+];

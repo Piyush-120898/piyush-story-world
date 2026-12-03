@@ -72,7 +72,7 @@ export function renderPage() {
       <header class="site-header">
         <a class="wordmark" href="#top" aria-label="Plot &amp; Pitch, home">${wordmark}</a>
         <nav aria-label="Main navigation">
-          <a href="#films">Films</a>
+          <a href="./films.html">Films</a>
           <a href="#studio">Studio</a>
           <a class="nav-contact" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
         </nav>
@@ -113,7 +113,7 @@ ${films.slice(0, 2).map(renderFilm).join("\n")}
       <div class="film-grid">
 ${films.slice(2).map((film, i) => renderFilm(film, i + 2)).join("\n")}
       </div>
-      <a class="explore-studio" href="#studio"><span aria-hidden="true">↓</span><span class="eyebrow">There’s a story behind every film</span></a>
+      <a class="explore-studio" href="./films.html"><span aria-hidden="true">↗</span><span class="eyebrow">Browse all films</span></a>
     </section>
 
     <section class="studio" id="studio" aria-labelledby="studio-title">

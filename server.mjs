@@ -4,6 +4,7 @@ import { stat } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 
 import { renderPage } from './app/page.mjs';
+import { renderLibrary } from './app/library.mjs';
 
 const preview = process.argv.includes('--preview');
 const root = resolve(import.meta.dirname, preview ? 'dist' : 'public');
@@ -14,8 +15,8 @@ createServer(async (req, res) => {
   try {
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); return res.end(); }
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
-    if (!preview && ['/', '/index.html'].includes(pathname)) {
-      const html = renderPage();
+    if (!preview && ['/', '/index.html', '/films.html'].includes(pathname)) {
+      const html = pathname === '/films.html' ? renderLibrary() : renderPage();
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-cache' });
       return res.end(req.method === 'HEAD' ? undefined : html);
     }
