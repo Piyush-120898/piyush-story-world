@@ -58,6 +58,15 @@ export const films = [
 // The homepage uses the four curated films above. The library lists every release.
 export const libraryFilms = [
   {
+    id: 'radiant',
+    slug: 'the-mark-that-moved-in',
+    title: ['The mark that moved in'],
+    category: ['Medical spa'],
+    description: 'The breakout packs its bags, but the mark it leaves behind settles in with popcorn. A visit to Radiant Medical Spa starts a conversation about post-acne marks.',
+    duration: '00:55',
+    scene: 'post-acne-mark-scene.webp'
+  },
+  {
     id: 'journey',
     slug: 'pilates-journey-six-hours',
     title: ['A change of plans'],

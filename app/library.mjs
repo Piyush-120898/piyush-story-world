@@ -37,7 +37,7 @@ export function renderLibrary() {
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Film library | Plot &amp; Pitch</title>
-  <meta name="description" content="Watch Plot &amp; Pitch’s short animated films for local businesses, including Pilates Journey Studio’s six-hour cancellation story.">
+  <meta name="description" content="Watch Plot &amp; Pitch’s short animated films for local businesses. Featured: ${escape(featured.title.join(' '))} (${escape(featured.category.join(' '))}).">
   <meta name="theme-color" content="#fcf1e2"><link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./library.css"><script src="./library.js" defer></script>
 </head><body>
