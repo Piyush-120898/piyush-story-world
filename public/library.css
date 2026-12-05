@@ -75,6 +75,8 @@ dialog::backdrop { background: #08101de8; }
 dialog video { display: block; background: #05080b; max-width: 100%; width: min(42.75vh, 82vw); aspect-ratio: 9/16; object-fit: contain; margin: auto; }
 .error { padding: 12px; }
 .error a { text-decoration: underline; }
+.share-film { display: block; width: fit-content; margin: 10px auto 0; padding: 5px 10px; text-decoration: underline; text-underline-offset: 3px; }
+dialog:has(.share-film) video { max-height: 66dvh; }
 @media (max-width: 760px) {
   .feature a { grid-template-columns: 1fr 1fr; }
   .feature-scenes .office { display: none; }

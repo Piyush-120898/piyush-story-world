@@ -1,4 +1,5 @@
 import { films } from './films.mjs';
+import { sharePreview } from './share-preview.mjs';
 
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const lines = values => values.map(escape).join('<br>');
@@ -49,9 +50,12 @@ export function renderPage() {
   </script>
   <meta name="theme-color" content="#10213d">
   <meta name="description" content="Plot &amp; Pitch creates short AI-animated commercials for local businesses. See how a customer's everyday problem becomes a story about your team.">
-  <meta property="og:title" content="Plot &amp; Pitch — Animated commercials for local businesses">
-  <meta property="og:description" content="Watch four short commercials for orthodontics, HVAC, Pilates and dog training.">
-  <meta property="og:type" content="website">
+  ${sharePreview({
+    title: 'Plot & Pitch | Animated stories for real-world businesses',
+    description: 'Explore short, character-led animated ads for local businesses.',
+    image: 'portfolio-preview.jpg',
+    alt: 'The dental clinic and HVAC crew on the Plot & Pitch neighborhood street'
+  })}
   <title>Plot &amp; Pitch — Animated commercials for local businesses</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/story-world.webp" as="image" media="(min-width: 701px)" fetchpriority="high">

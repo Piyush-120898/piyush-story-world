@@ -1,15 +1,18 @@
 import { libraryFilms } from './films.mjs';
+import { sharePreview, siteUrl } from './share-preview.mjs';
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-function renderFilm(film, featured = false) {
+function renderFilm(film, featured = false, onFilmPage = false) {
   const title = escape(film.title.join(' '));
   const category = escape(film.category.join(' '));
   const poster = './assets/' + film.slug + '-poster.jpg';
   const still = `<img class="poster" src="${poster}" alt="" width="480" height="848" ${featured ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
   const details = `<span class="category">${category}</span><h2>${title}</h2>`;
   const play = `<span class="play" aria-hidden="true">▶</span>`;
-  const attributes = `href="./assets/${film.slug}.mp4" data-film data-title="${title}" data-poster="${poster}" aria-label="Play ${title}, ${category}, ${film.duration}"`;
+  const page = 'watch-' + film.slug + '.html';
+  const video = './assets/' + film.slug + '.mp4';
+  const attributes = `href="${onFilmPage ? video : './' + page}" data-film data-video="${video}" data-share="${siteUrl + page}" data-title="${title}" data-poster="${poster}" aria-label="Play ${title}, ${category}, ${film.duration}"`;
   if (featured) {
     return `<article class="feature" id="${film.slug}">
       <a ${attributes}>
@@ -31,13 +34,22 @@ function renderFilm(film, featured = false) {
   </article>`;
 }
 
-export function renderLibrary() {
-  const [featured, ...collection] = libraryFilms;
+export function renderLibrary(selected) {
+  const featured = selected ?? libraryFilms[0];
+  const collection = libraryFilms.filter(film => film !== featured);
+  const title = selected ? selected.title.join(' ') + ' | Plot & Pitch' : 'Film library | Plot & Pitch';
+  const description = selected?.description ?? 'Watch the Plot & Pitch collection of short animated films for local businesses.';
   return `<!doctype html>
 <html lang="en"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Film library | Plot &amp; Pitch</title>
-  <meta name="description" content="Watch Plot &amp; Pitch’s short animated films for local businesses. Featured: ${escape(featured.title.join(' '))} (${escape(featured.category.join(' '))}).">
+  <title>${escape(title)}</title>
+  <meta name="description" content="${escape(description)}">
+  ${sharePreview({
+    path: selected ? 'watch-' + selected.slug + '.html' : 'films.html',
+    title, description,
+    image: selected ? selected.slug + '-poster.jpg' : 'library-preview.jpg',
+    alt: selected ? selected.title.join(' ') + ' film poster' : 'Scenes from the Plot & Pitch film library'
+  })}
   <meta name="theme-color" content="#fcf1e2"><link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./library.css"><script src="./library.js" defer></script>
 </head><body>
@@ -46,7 +58,7 @@ export function renderLibrary() {
     <nav aria-label="Main navigation"><a href="./index.html">Home</a><a href="./films.html" aria-current="page">Films</a></nav>
   </header>
   <main id="library"><div class="edition"><h1>The film <em>library.</em></h1><span>${libraryFilms.length} films</span></div>
-    ${renderFilm(featured, true)}
+    ${renderFilm(featured, true, Boolean(selected))}
     <section aria-labelledby="collection"><h2 id="collection">More from the studio</h2>
       <div class="shelf">${collection.map(film => renderFilm(film)).join('\n')}</div>
     </section>
@@ -54,6 +66,7 @@ export function renderLibrary() {
   <footer><a href="./index.html">Plot &amp; Pitch</a><a href="#library">Back to top</a></footer>
   <dialog aria-labelledby="player-title"><div class="player-head"><h2 id="player-title"></h2><button type="button" aria-label="Close player" autofocus>×</button></div>
     <video controls playsinline preload="none"></video><p class="error" hidden>Playback unavailable. <a>Open the video directly</a>.</p>
+    <a class="share-film" data-share-film target="_blank" rel="noopener">Share on WhatsApp</a>
   </dialog>
 </body></html>`;
 }

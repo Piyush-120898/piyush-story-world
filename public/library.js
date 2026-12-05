@@ -8,9 +8,10 @@ for (const link of document.querySelectorAll('[data-film]')) {
     event.preventDefault();
     document.querySelector('#player-title').textContent = link.dataset.title;
     error.hidden = true;
-    error.querySelector('a').href = link.href;
+    error.querySelector('a').href = link.dataset.video;
+    dialog.querySelector('[data-share-film]').href = 'https://wa.me/?text=' + encodeURIComponent(link.dataset.share);
     video.poster = link.dataset.poster;
-    video.src = link.href;
+    video.src = link.dataset.video;
     dialog.showModal();
     video.play().catch(() => { if (video.error) error.hidden = false; });
   });
