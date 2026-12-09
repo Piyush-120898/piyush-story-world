@@ -25,14 +25,14 @@
   <meta property="og:url" content="https://piyush-120898.github.io/piyush-story-world/">
   <meta property="og:title" content="Plot &amp; Pitch | Animated stories for real-world businesses">
   <meta property="og:description" content="Explore short, character-led animated ads for local businesses.">
-  <meta property="og:image" content="https://piyush-120898.github.io/piyush-story-world/assets/portfolio-preview.jpg">
+  <meta property="og:image" content="https://piyush-120898.github.io/piyush-story-world/assets/wellness-street-preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="The dental clinic and HVAC crew on the Plot &amp; Pitch neighborhood street">
+  <meta property="og:image:alt" content="The characters from Radiant Medical Spa and Pilates Journey outside their studios">
   <meta name="twitter:card" content="summary_large_image">
   <title>Plot &amp; Pitch — Animated commercials for local businesses</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/story-world.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
-  <link rel="preload" href="./assets/story-world-small.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="./assets/wellness-street.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" href="./assets/wellness-street-small.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
   <script src="./site-config.js" defer></script>
   <script src="./main.js" defer></script>
@@ -42,9 +42,9 @@
   <a class="skip-link" href="#films">Skip to films</a>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art" aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="./assets/story-world-small.webp">
-        <img src="./assets/story-world.webp" alt="" width="1920" height="1280" fetchpriority="high">
+      <picture class="hero-art">
+        <source media="(max-width: 700px)" srcset="./assets/wellness-street-small.webp">
+        <img src="./assets/wellness-street.webp" alt="The medical spa clinician and her client outside Radiant Medical Spa, across the street from the two women at Pilates Journey." width="1536" height="1024" fetchpriority="high">
       </picture>
       <header class="site-header">
         <a class="wordmark" href="#top" aria-label="Plot &amp; Pitch, home"><img class="studio-wordmark" src="./assets/plot-and-pitch.webp" width="660" height="126" alt="Plot &amp; Pitch"></a>
@@ -70,16 +70,71 @@
         <span class="eyebrow muted">Selected commercials</span>
       </div>
       <div class="film-grid">
-        <article class="film-project" aria-labelledby="smile-title">
+        <article class="film-project" aria-labelledby="radiant-title">
           <div class="film-caption">
             <span class="film-number" aria-hidden="true">01</span>
+            <p class="film-category">Medical spa</p>
+            <span class="orange-rule" aria-hidden="true"></span>
+            <h3 id="radiant-title">The mark that moved in</h3>
+          </div>
+          <div class="film-content">
+            <div class="film-player" data-player>
+              <video id="radiant-video" controls playsinline preload="none" poster="./assets/the-mark-that-moved-in-poster.jpg" aria-label="The mark that moved in">
+                <source data-src="./assets/the-mark-that-moved-in.mp4" type="video/mp4">
+                Your browser does not support video. <a href="./assets/the-mark-that-moved-in.mp4">Download The mark that moved in</a>.
+              </video>
+              <button class="play-overlay" type="button" aria-label="Play The mark that moved in"><span class="play-circle"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1 15 9 2 17Z" fill="currentColor"/></svg></span><span class="play-label">Watch the film <span aria-hidden="true">↗</span></span></button>
+              <span class="film-duration" aria-hidden="true">00:55</span>
+            </div>
+            <p class="playback-status" role="status"></p>
+          </div>
+        </article>
+        <article class="film-project film-project-reverse" aria-labelledby="journey-title">
+          <div class="film-caption">
+            <span class="film-number" aria-hidden="true">02</span>
+            <p class="film-category">Pilates Journey Studio</p>
+            <span class="orange-rule" aria-hidden="true"></span>
+            <h3 id="journey-title">A change of plans</h3>
+          </div>
+          <div class="film-content">
+            <div class="film-player" data-player>
+              <video id="journey-video" controls playsinline preload="none" poster="./assets/pilates-journey-six-hours-poster.jpg" aria-label="A change of plans">
+                <source data-src="./assets/pilates-journey-six-hours.mp4" type="video/mp4">
+                Your browser does not support video. <a href="./assets/pilates-journey-six-hours.mp4">Download A change of plans</a>.
+              </video>
+              <button class="play-overlay" type="button" aria-label="Play A change of plans"><span class="play-circle"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1 15 9 2 17Z" fill="currentColor"/></svg></span><span class="play-label">Watch the film <span aria-hidden="true">↗</span></span></button>
+              <span class="film-duration" aria-hidden="true">01:19</span>
+            </div>
+            <p class="playback-status" role="status"></p>
+          </div>
+        </article>
+      </div>
+      <a class="explore-studio" href="#more-stories"><span aria-hidden="true">↓</span><span class="eyebrow">Scroll to explore</span></a>
+    </section>
+
+    <section class="park-scene" id="more-stories" aria-labelledby="park-title">
+      <svg class="park-seam" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C330 -50 850 140 1440 20V0H0Z"/></svg>
+      <picture class="neighborhood-art">
+        <source media="(max-width: 700px)" srcset="./assets/story-world-small.webp">
+        <img src="./assets/story-world.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="A dentist talks with her patient outside the dental clinic while a Comfort HVAC technician meets a homeowner beside his van.">
+      </picture>
+      <h2 id="park-title">Everyday moments.<br><em>Stories that connect.</em></h2>
+      <span class="park-thread-mask" aria-hidden="true"></span>
+    </section>
+
+    <section class="films more-films" aria-label="Dental and HVAC films">
+      <svg class="film-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 115C390 -12 965 95 1440 6V120H0Z"/></svg>
+      <div class="film-grid">
+        <article class="film-project" aria-labelledby="smile-title">
+          <div class="film-caption">
+            <span class="film-number" aria-hidden="true">03</span>
             <p class="film-category">Dental &amp; orthodontics</p>
             <span class="orange-rule" aria-hidden="true"></span>
             <h3 id="smile-title">The<br>smile<br>story</h3>
           </div>
           <div class="film-content">
             <div class="film-player" data-player>
-              <video id="smile-video" controls playsinline preload="none" poster="./assets/the-smile-story-poster.jpg" aria-label="The smile story — dental and orthodontic animated film">
+              <video id="smile-video" controls playsinline preload="none" poster="./assets/the-smile-story-poster.jpg" aria-label="The smile story">
                 <source data-src="./assets/the-smile-story.mp4" type="video/mp4">
                 Your browser does not support video. <a href="./assets/the-smile-story.mp4">Download The smile story</a>.
               </video>
@@ -92,14 +147,14 @@
         </article>
         <article class="film-project film-project-reverse" aria-labelledby="comfort-title">
           <div class="film-caption">
-            <span class="film-number" aria-hidden="true">02</span>
+            <span class="film-number" aria-hidden="true">04</span>
             <p class="film-category">HVAC &amp; home services</p>
             <span class="orange-rule" aria-hidden="true"></span>
             <h3 id="comfort-title">Comfort<br>at home</h3>
           </div>
           <div class="film-content">
             <div class="film-player" data-player>
-              <video id="comfort-video" controls playsinline preload="none" poster="./assets/comfort-at-home-poster.jpg" aria-label="Comfort at home — HVAC and home services animated film">
+              <video id="comfort-video" controls playsinline preload="none" poster="./assets/comfort-at-home-poster.jpg" aria-label="Comfort at home">
                 <source data-src="./assets/comfort-at-home.mp4" type="video/mp4">
                 Your browser does not support video. <a href="./assets/comfort-at-home.mp4">Download Comfort at home</a>.
               </video>
@@ -107,61 +162,6 @@
               <span class="film-duration" aria-hidden="true">01:00</span>
             </div>
             <p class="film-note">For the businesses that<br>make a house feel like home.</p>
-            <p class="playback-status" role="status"></p>
-          </div>
-        </article>
-      </div>
-      <a class="explore-studio" href="#more-stories"><span aria-hidden="true">↓</span><span class="eyebrow">Scroll to explore</span></a>
-    </section>
-
-    <section class="park-scene" id="more-stories" aria-labelledby="park-title">
-      <svg class="park-seam" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30C330 -50 850 140 1440 20V0H0Z"/></svg>
-      <picture>
-        <source media="(max-width: 700px)" srcset="./assets/pilates-park-small.webp">
-        <img src="./assets/pilates-park.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Inside a sunlit Pilates studio, clients exercise on wooden reformers. Through the window, Rocky and his owner work with a dog trainer in the park.">
-      </picture>
-      <h2 id="park-title">Everyday moments.<br><em>Stories that connect.</em></h2>
-      <span class="park-thread-mask" aria-hidden="true"></span>
-    </section>
-
-    <section class="films more-films" aria-label="Pilates and dog training films">
-      <svg class="film-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 115C390 -12 965 95 1440 6V120H0Z"/></svg>
-      <div class="film-grid">
-        <article class="film-project" aria-labelledby="balance-title">
-          <div class="film-caption">
-            <span class="film-number" aria-hidden="true">03</span>
-            <p class="film-category">Pilates studios</p>
-            <span class="orange-rule" aria-hidden="true"></span>
-            <h3 id="balance-title">Find<br>your<br>balance</h3>
-          </div>
-          <div class="film-content">
-            <div class="film-player" data-player style="aspect-ratio:9 / 16">
-              <video id="balance-video" controls playsinline preload="none" poster="./assets/find-your-balance-poster.jpg" aria-label="Find your balance — Pilates studio animated film">
-                <source data-src="./assets/find-your-balance.mp4" type="video/mp4">
-                Your browser does not support video. <a href="./assets/find-your-balance.mp4">Download Find your balance</a>.
-              </video>
-              <button class="play-overlay" type="button" aria-label="Play Find your balance"><span class="play-circle"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1 15 9 2 17Z" fill="currentColor"/></svg></span><span class="play-label">Watch the film <span aria-hidden="true">↗</span></span></button>
-              <span class="film-duration" aria-hidden="true">01:13</span>
-            </div>
-            <p class="playback-status" role="status"></p>
-          </div>
-        </article>
-        <article class="film-project film-project-reverse" aria-labelledby="rocky-title">
-          <div class="film-caption">
-            <span class="film-number" aria-hidden="true">04</span>
-            <p class="film-category">Dog training</p>
-            <span class="orange-rule" aria-hidden="true"></span>
-            <h3 id="rocky-title">Rocky’s<br>next<br>chapter</h3>
-          </div>
-          <div class="film-content">
-            <div class="film-player" data-player>
-              <video id="rocky-video" controls playsinline preload="none" poster="./assets/rockys-next-chapter-poster.jpg" aria-label="Rocky’s next chapter — dog training animated film">
-                <source data-src="./assets/rockys-next-chapter.mp4" type="video/mp4">
-                Your browser does not support video. <a href="./assets/rockys-next-chapter.mp4">Download Rocky’s next chapter</a>.
-              </video>
-              <button class="play-overlay" type="button" aria-label="Play Rocky’s next chapter"><span class="play-circle"><svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1 15 9 2 17Z" fill="currentColor"/></svg></span><span class="play-label">Watch the film <span aria-hidden="true">↗</span></span></button>
-              <span class="film-duration" aria-hidden="true">01:09</span>
-            </div>
             <p class="playback-status" role="status"></p>
           </div>
         </article>
@@ -234,6 +234,6 @@
       <a class="contact-email" href="mailto:plotandpitch@gmail.com">Email us <span>plotandpitch@gmail.com</span></a>
     </div>
   </dialog>
-  <noscript><style>.play-overlay,.film-duration{display:none}</style><p class="noscript-note">Download a film: <a href="./assets/the-smile-story.mp4">The smile story</a> · <a href="./assets/comfort-at-home.mp4">Comfort at home</a> · <a href="./assets/find-your-balance.mp4">Find your balance</a> · <a href="./assets/rockys-next-chapter.mp4">Rocky’s next chapter</a>.</p></noscript>
+  <noscript><style>.play-overlay,.film-duration{display:none}</style><p class="noscript-note">Download a film: <a href="./assets/the-mark-that-moved-in.mp4">The mark that moved in</a> · <a href="./assets/pilates-journey-six-hours.mp4">A change of plans</a> · <a href="./assets/the-smile-story.mp4">The smile story</a> · <a href="./assets/comfort-at-home.mp4">Comfort at home</a>.</p></noscript>
 </body>
 </html>

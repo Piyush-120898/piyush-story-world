@@ -44,9 +44,9 @@ The WhatsApp link includes an editable inquiry. The email link opens the visitor
 - `public/assets/comfort-at-home.mp4`: supplied HVAC film, 480 × 848, 59.79 seconds.
 - `public/assets/find-your-balance.mp4`: web-optimized Pilates film, 720 × 1280, approximately 73 seconds.
 - `public/assets/rockys-next-chapter.mp4`: supplied dog-training film, 480 × 848, 69.04 seconds.
-- `public/assets/pilates-park.webp` and its mobile version illustrate the second pair.
+- The opening artwork in `public/assets/wellness-street.webp` pairs Radiant Medical Spa with Pilates Journey Studio.
 - Posters are extracted from the corresponding real films.
-- `public/assets/story-world.webp`: desktop hero artwork, about 277 KB.
+- `public/assets/story-world.webp`: dental and HVAC neighborhood artwork for the second section, about 277 KB.
 - `public/assets/story-world-small.webp`: mobile artwork, about 101 KB.
 - `public/assets/fonts/`: self-hosted DM Serif Display fonts and their SIL Open Font License.
 
@@ -56,7 +56,7 @@ The generated background is artwork only. All typography, navigation, sections, 
 
 ## Scroll journey
 
-One continuous SVG thread starts beside the HVAC homeowner at the curved hero boundary. Scrolling draws it through the dental and HVAC films, behind the Pilates studio illustration, through the Pilates and dog-training films, across the process icons and to the conversation button. Scrolling upward retraces the line and clears the highlights.
+One continuous SVG thread starts beside the Pilates characters at the curved hero boundary. Scrolling draws it through the medical spa and six-hour cancellation films, behind the neighborhood illustration, through the dental and HVAC films, across the process icons and to the conversation button. Scrolling upward retraces the line and clears the highlights.
 
 Each desktop pair activates sequentially. On mobile the path winds between stacked films. Masks keep the thread behind text, controls and icons. Reduced-motion mode follows the scroll position directly without a moving arrowhead.
 

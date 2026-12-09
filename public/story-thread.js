@@ -112,8 +112,7 @@
         milestones.push({ length: measure.getTotalLength() });
       }
     }
-    // The homeowner stands on the right. Anchor beside his visible base,
-    // just above the navy curve, rather than in the middle of the street.
+    // Start beside the Pilates characters above the navy curve.
     const start = [width * 0.78, hero.bottom - wave.height * 0.86 - 6];
     d.push(`M ${point(...start)}`);
     filmExits = [];

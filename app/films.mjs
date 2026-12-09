@@ -1,4 +1,4 @@
-export const films = [
+const originalFilms = [
   {
     "id": "smile",
     "title": [
@@ -55,7 +55,6 @@ export const films = [
   }
 ];
 
-// The homepage uses the four curated films above. The library lists every release.
 export const libraryFilms = [
   {
     id: 'radiant',
@@ -75,5 +74,9 @@ export const libraryFilms = [
     duration: '01:19',
     scene: 'pilates-journey-office.webp'
   },
-  ...films
+  ...originalFilms
 ];
+
+export const homeFilms = ['radiant', 'journey', 'smile', 'comfort'].map(id =>
+  libraryFilms.find(film => film.id === id)
+);

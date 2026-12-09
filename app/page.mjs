@@ -1,4 +1,4 @@
-import { films } from './films.mjs';
+import { homeFilms as films } from './films.mjs';
 import { sharePreview } from './share-preview.mjs';
 
 const escape = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -16,7 +16,7 @@ function renderFilm(film, i) {
           </div>
           <div class="film-content">
             <div class="film-player" data-player${film.aspectRatio ? ` style="aspect-ratio:${film.aspectRatio}"` : ""}>
-              <video id="${film.id}-video" controls playsinline preload="none" poster="./assets/${film.slug}-poster.jpg" aria-label="${escape(film.description)}">
+              <video id="${film.id}-video" controls playsinline preload="none" poster="./assets/${film.slug}-poster.jpg" aria-label="${escape(film.title.join(' '))}">
                 <source data-src="./assets/${film.slug}.mp4" type="video/mp4">
                 Your browser does not support video. <a href="./assets/${film.slug}.mp4">Download ${escape(film.title.join(" "))}</a>.
               </video>
@@ -53,13 +53,13 @@ export function renderPage() {
   ${sharePreview({
     title: 'Plot & Pitch | Animated stories for real-world businesses',
     description: 'Explore short, character-led animated ads for local businesses.',
-    image: 'portfolio-preview.jpg',
-    alt: 'The dental clinic and HVAC crew on the Plot & Pitch neighborhood street'
+    image: 'wellness-street-preview.jpg',
+    alt: 'The characters from Radiant Medical Spa and Pilates Journey outside their studios'
   })}
   <title>Plot &amp; Pitch — Animated commercials for local businesses</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/story-world.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
-  <link rel="preload" href="./assets/story-world-small.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
+  <link rel="preload" href="./assets/wellness-street.webp" as="image" media="(min-width: 701px)" fetchpriority="high">
+  <link rel="preload" href="./assets/wellness-street-small.webp" as="image" media="(max-width: 700px)" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
   <script src="./site-config.js" defer></script>
   <script src="./main.js" defer></script>
@@ -69,9 +69,9 @@ export function renderPage() {
   <a class="skip-link" href="#films">Skip to films</a>
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
-      <picture class="hero-art" aria-hidden="true">
-        <source media="(max-width: 700px)" srcset="./assets/story-world-small.webp">
-        <img src="./assets/story-world.webp" alt="" width="1920" height="1280" fetchpriority="high">
+      <picture class="hero-art">
+        <source media="(max-width: 700px)" srcset="./assets/wellness-street-small.webp">
+        <img src="./assets/wellness-street.webp" alt="The medical spa clinician and her client outside Radiant Medical Spa, across the street from the two women at Pilates Journey." width="1536" height="1024" fetchpriority="high">
       </picture>
       <header class="site-header">
         <a class="wordmark" href="#top" aria-label="Plot &amp; Pitch, home">${wordmark}</a>
@@ -104,15 +104,15 @@ ${films.slice(0, 2).map(renderFilm).join("\n")}
 
     <section class="park-scene" id="more-stories" aria-labelledby="park-title">
       <svg class="park-seam" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="${sectionWave}V0H0Z"/></svg>
-      <picture>
-        <source media="(max-width: 700px)" srcset="./assets/pilates-park-small.webp">
-        <img src="./assets/pilates-park.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Inside a sunlit Pilates studio, clients exercise on wooden reformers. Through the window, Rocky and his owner work with a dog trainer in the park.">
+      <picture class="neighborhood-art">
+        <source media="(max-width: 700px)" srcset="./assets/story-world-small.webp">
+        <img src="./assets/story-world.webp" width="1920" height="1280" loading="lazy" decoding="async" alt="A dentist talks with her patient outside the dental clinic while a Comfort HVAC technician meets a homeowner beside his van.">
       </picture>
       <h2 id="park-title">Everyday moments.<br><em>Stories that connect.</em></h2>
       <span class="park-thread-mask" aria-hidden="true"></span>
     </section>
 
-    <section class="films more-films" aria-label="Pilates and dog training films">
+    <section class="films more-films" aria-label="Dental and HVAC films">
       <svg class="film-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 115C390 -12 965 95 1440 6V120H0Z"/></svg>
       <div class="film-grid">
 ${films.slice(2).map((film, i) => renderFilm(film, i + 2)).join("\n")}
