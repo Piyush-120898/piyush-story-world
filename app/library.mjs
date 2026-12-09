@@ -3,7 +3,7 @@ import { sharePreview, siteUrl } from './share-preview.mjs';
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
-function renderFilm(film, featured = false, onFilmPage = false) {
+function renderFilm(film, featured = false) {
   const title = escape(film.title.join(' '));
   const category = escape(film.category.join(' '));
   const poster = './assets/' + film.slug + '-poster.jpg';
@@ -12,10 +12,9 @@ function renderFilm(film, featured = false, onFilmPage = false) {
   const play = `<span class="play" aria-hidden="true">▶</span>`;
   const page = 'watch-' + film.slug + '.html';
   const video = './assets/' + film.slug + '.mp4';
-  const attributes = `href="${onFilmPage ? video : './' + page}" data-film data-video="${video}" data-share="${siteUrl + page}" data-title="${title}" data-poster="${poster}" aria-label="Play ${title}, ${category}, ${film.duration}"`;
   if (featured) {
     return `<article class="feature" id="${film.slug}">
-      <a ${attributes}>
+      <a href="${video}" data-film data-video="${video}" data-share="${siteUrl + page}" data-title="${title}" data-poster="${poster}" aria-label="Play ${title}, ${category}, ${film.duration}">
         <div class="feature-copy"><span class="feature-label">Featured film</span>
           ${details}<p>${escape(film.description)}</p>
           <span class="watch">${play} Watch film <span class="runtime">${film.duration}</span></span>
@@ -24,10 +23,15 @@ function renderFilm(film, featured = false, onFilmPage = false) {
           ${film.scene ? `<img class="office" src="./assets/${film.scene}" alt="">` : ''}${still}
         </div>
       </a>
+      <div class="card-share">
+        <button type="button" data-copy-link="${siteUrl + page}" hidden>Copy film link</button>
+        <a href="https://wa.me/?text=${encodeURIComponent(siteUrl + page)}" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <span role="status"></span>
+      </div>
     </article>`;
   }
   return `<article class="film-card" id="${film.slug}">
-    <a ${attributes}>
+    <a href="./${page}" data-card aria-label="View film card for ${title}, ${category}">
       <div class="frame">${still}${play}<span class="time">${film.duration}</span></div>
       ${details}
     </a>
@@ -58,7 +62,7 @@ export function renderLibrary(selected) {
     <nav aria-label="Main navigation"><a href="./index.html">Home</a><a href="./films.html" aria-current="page">Films</a></nav>
   </header>
   <main id="library"><div class="edition"><h1>The film <em>library.</em></h1><span>${libraryFilms.length} films</span></div>
-    ${renderFilm(featured, true, Boolean(selected))}
+    ${renderFilm(featured, true)}
     <section aria-labelledby="collection"><h2 id="collection">More from the studio</h2>
       <div class="shelf">${collection.map(film => renderFilm(film)).join('\n')}</div>
     </section>

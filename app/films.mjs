@@ -11,7 +11,8 @@ const originalFilms = [
       "orthodontics"
     ],
     "slug": "the-smile-story",
-    "description": "The smile story — dental and orthodontic animated film",
+    "description": "At 34, Emma wonders if she’s too old to straighten her teeth. A digital scan and a look at clear aligners help her see what’s possible.",
+    "scene": "the-smile-story-scene.webp",
     "duration": "01:18",
     "note": [
       "A little encouragement.",
@@ -29,7 +30,8 @@ const originalFilms = [
       "home services"
     ],
     "slug": "comfort-at-home",
-    "description": "Comfort at home — HVAC and home services animated film",
+    "description": "It’s 70 degrees downstairs and 82 in Jake’s upstairs office. A Comfort HVAC technician heads to the attic to find out where the cool air went.",
+    "scene": "comfort-at-home-scene.webp",
     "duration": "01:00",
     "note": [
       "For the businesses that",
@@ -41,7 +43,8 @@ const originalFilms = [
     title: ["Find", "your", "balance"],
     category: ["Pilates studios"],
     slug: "find-your-balance",
-    description: "Find your balance — Pilates studio animated film",
+    description: "From his desk to the reformer, an office worker discovers what a first Pilates session feels like with an instructor by his side.",
+    scene: "find-your-balance-scene.webp",
     duration: "01:13",
     aspectRatio: "9 / 16"
   },
@@ -50,7 +53,8 @@ const originalFilms = [
     title: ["Rocky’s", "next", "chapter"],
     category: ["Dog training"],
     slug: "rockys-next-chapter",
-    description: "Rocky’s next chapter — dog training animated film",
+    description: "Rocky and his owner meet a trainer in the park. Their next walk through the neighborhood gives them a chance to put the lesson into practice.",
+    scene: "rockys-next-chapter-scene.webp",
     duration: "01:09"
   }
 ];

@@ -40,7 +40,10 @@ h1 { font-size: clamp(3rem, 7.6vw, 7rem); letter-spacing: -.052em; }
 h1 em { color: var(--orange); }
 .edition > span { font-size: .875rem; white-space: nowrap; }
 .feature { background: #50202d; color: #fff0dc; border-radius: 6px; overflow: hidden; }
-.feature a { display: grid; grid-template-columns: 1fr 1.12fr; }
+.feature > a { display: grid; grid-template-columns: 1fr 1.12fr; }
+.card-share { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 4px clamp(25px, 4.4vw, 70px); border-top: 1px solid #ffffff38; }
+.card-share button, .card-share a { padding: 12px 0; background: transparent; color: inherit; font: inherit; font-size: .9rem; border: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.card-share [role=status] { font-size: .85rem; overflow-wrap: anywhere; }
 .feature:focus-within { outline: 3px solid var(--orange); outline-offset: 4px; }
 .feature-copy { padding: clamp(25px, 4.4vw, 70px); align-self: center; }
 .feature-label, .category { display: block; font-weight: 700; font-size: .81rem; line-height: 1.35; letter-spacing: .07em; text-transform: uppercase; }
@@ -78,7 +81,7 @@ dialog video { display: block; background: #05080b; max-width: 100%; width: min(
 .share-film { display: block; width: fit-content; margin: 10px auto 0; padding: 5px 10px; text-decoration: underline; text-underline-offset: 3px; }
 dialog:has(.share-film) video { max-height: 66dvh; }
 @media (max-width: 760px) {
-  .feature a { grid-template-columns: 1fr 1fr; }
+  .feature > a { grid-template-columns: 1fr 1fr; }
   .feature-scenes .office { display: none; }
   .feature-scenes .poster { width: 100%; }
   .shelf { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 28px; }
@@ -87,7 +90,7 @@ dialog:has(.share-film) video { max-height: 66dvh; }
   .masthead, main, footer { width: 91%; }
   .masthead { padding-block: 15px; }
   nav { gap: 18px; }
-  .feature a { display: flex; flex-direction: column-reverse; }
+  .feature > a { display: flex; flex-direction: column-reverse; }
   .feature-scenes { height: clamp(185px, 58vw, 290px); }
   .feature-scenes .office { display: block; width: 49%; }
   .feature-scenes .poster { width: 51%; object-position: center 34%; }
